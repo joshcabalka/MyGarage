@@ -289,7 +289,7 @@ class GarageUI:
         button_row = tk.Frame(self.root)
         button_row.pack(pady=8)
         tk.Button(button_row, text="Save Car", command=self.save_new_car).grid(row=0, column=0, padx=5)
-        tk.Button(button_row, text="Back", command=self.garage_screen).grid(row=0, column=0, padx=5)
+        tk.Button(button_row, text="Back", command=self.garage_screen).grid(row=0, column=1, padx=5)
 
     def selected_car_screen(self):
         selection_index = self.cars_listbox.curselection()
