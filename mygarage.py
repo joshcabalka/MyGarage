@@ -179,23 +179,41 @@ class GarageUI:
 
     def welcome_screen(self):
         self.clear_window()
-        tk.Label(self.root, text="Welcome to Garage Manager", font=("Arial", 16)).pack(pady=10)
+        tk.Label(self.root, text="Welcome to MyGarage", font=("Arial", 16)).pack(pady=(10, 6))
+
+        # Login section
         tk.Label(self.root, text="Email:").pack()
         self.input_email = tk.Entry(self.root, width=40)
         self.input_email.pack(pady=2)
+
         tk.Label(self.root, text="Password:").pack()
         self.input_password = tk.Entry(self.root, show="*", width=40)
         self.input_password.pack(pady=2)
+
         button_row = tk.Frame(self.root)
         button_row.pack(pady=8)
         tk.Button(button_row, text="Login", command=self.login).grid(row=0, column=0, padx=5)
         tk.Button(button_row, text="Create Account", command=self.registration_screen).grid(row=0, column=1, padx=5)
         tk.Button(self.root, text="Help", command=self.help_screen).pack(pady=6)
 
+        # Explanation section (moved to bottom)
+        info = tk.Frame(self.root, bd=1, relief="groove", padx=10, pady=8)
+        info.pack(fill="x", padx=10, pady=(15, 10))
+        tk.Label(info, text="What this app does", font=("Arial", 12, "bold")).pack(anchor="w")
+        tk.Label(
+            info,
+            text=(
+                "MyGarage helps you organize your vehicles in one place. "
+                "After logging in or creating an account, you can add car details such as make, model, "
+                "year, mileage, and maintenance notes—all saved securely on your device."
+            ),
+            justify="left", wraplength=760
+        ).pack(anchor="w")
+
 
     def registration_screen(self):
         self.clear_window()
-        tk.Label(self.root, text="Create your account", font=("Arial", 16)).pack(pady=10)
+        tk.Label(self.root, text="Create Your Account", font=("Arial", 16)).pack(pady=10)
         tk.Label(self.root, text="Email:").pack()
         self.reg_email = tk.Entry(self.root, width=40)
         self.reg_email.pack(pady=2)
@@ -208,10 +226,26 @@ class GarageUI:
         tk.Label(self.root, text="Confirm Password:").pack()
         self.reg_confirm = tk.Entry(self.root, show="*", width=40)
         self.reg_confirm.pack(pady=2)
+
         button_row = tk.Frame(self.root)
         button_row.pack(pady=8)
         tk.Button(button_row, text="Create", command=self.create_account).grid(row=0, column=0, padx=5)
         tk.Button(button_row, text="Back", command=self.welcome_screen).grid(row=0, column=1, padx=5)
+
+        # Data handling explanation (bottom)
+        info = tk.Frame(self.root, bd=1, relief="groove", padx=10, pady=8)
+        info.pack(fill="x", padx=10, pady=(15, 10))
+        tk.Label(info, text="How your data is stored", font=("Arial", 12, "bold")).pack(anchor="w")
+        tk.Label(
+            info,
+            text=(
+                "Your account information is stored locally on this computer only. "
+                "Passwords and emails are hashed using SHA-256 before saving, ensuring your data "
+                "is never stored in plain text. No personal information is shared online."
+        ),
+        justify="left", wraplength=760
+    ).pack(anchor="w")
+
 
     def garage_screen(self):
         self.clear_window()
